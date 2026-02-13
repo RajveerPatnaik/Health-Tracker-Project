@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Health Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Health Tracker</h1>
+            <nav>
+                <a href="dashboard.html" class="nav-btn">Dashboard</a>
+                <a href="track.html" class="nav-btn">Track</a>
+                <a href="history.html" class="nav-btn active">History</a>
+            </nav>
+        </header>
+
+        <!-- History Page -->
+        <div id="history" class="page active">
+            <h2>Health History</h2>
+            <div class="filter-group">
+                <select id="history-filter">
+                    <option value="all">All Records</option>
+                    <option value="water">Water</option>
+                    <option value="steps">Steps</option>
+                    <option value="calories">Calories</option>
+                    <option value="weight">Weight</option>
+                    <option value="exercise">Exercise</option>
+                    <option value="sleep">Sleep</option>
+                    <option value="mood">Mood</option>
+                </select>
+            </div>
+            <div id="history-list" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize history-specific functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof healthTracker !== 'undefined') {
+                healthTracker.updateHistory();
+                
+                // Setup history filter
+                const filter = document.getElementById('history-filter');
+                if (filter) {
+                    filter.addEventListener('change', () => {
+                        healthTracker.updateHistory();
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

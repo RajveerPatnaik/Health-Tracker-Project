@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Health Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Health Tracker</h1>
+            <nav>
+                <a href="dashboard.html" class="nav-btn active">Dashboard</a>
+                <a href="track.html" class="nav-btn">Track</a>
+                <a href="history.html" class="nav-btn">History</a>
+            </nav>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <h2>Today's Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-info">
+                        <h3>Water</h3>
+                        <p class="stat-value" id="water-stat">0</p>
+                        <p class="stat-unit">glasses</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👣</div>
+                    <div class="stat-info">
+                        <h3>Steps</h3>
+                        <p class="stat-value" id="steps-stat">0</p>
+                        <p class="stat-unit">steps</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <h3>Calories</h3>
+                        <p class="stat-value" id="calories-stat">0</p>
+                        <p class="stat-unit">kcal</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚖️</div>
+                    <div class="stat-info">
+                        <h3>Weight</h3>
+                        <p class="stat-value" id="weight-stat">--</p>
+                        <p class="stat-unit">kg</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="weeklyChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize dashboard-specific functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof healthTracker !== 'undefined') {
+                healthTracker.updateDashboard();
+                healthTracker.setupChart();
+            }
+        });
+    </script>
+</body>
+</html>

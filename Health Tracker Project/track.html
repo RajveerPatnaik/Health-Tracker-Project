@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track - Health Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Health Tracker</h1>
+            <nav>
+                <a href="dashboard.html" class="nav-btn">Dashboard</a>
+                <a href="track.html" class="nav-btn active">Track</a>
+                <a href="history.html" class="nav-btn">History</a>
+            </nav>
+        </header>
+
+        <!-- Track Page -->
+        <div id="track" class="page active">
+            <h2>Track Your Health</h2>
+            
+            <div class="track-section">
+                <h3>💧 Water Intake</h3>
+                <div class="input-group">
+                    <button class="btn-secondary" onclick="addWater(-1)">-</button>
+                    <input type="number" id="water-input" value="1" min="0" max="10">
+                    <button class="btn-secondary" onclick="addWater(1)">+</button>
+                    <span class="unit">glasses</span>
+                </div>
+                <button class="btn-primary" onclick="trackWater()">Add Water</button>
+            </div>
+
+            <div class="track-section">
+                <h3>👣 Steps</h3>
+                <div class="input-group">
+                    <input type="number" id="steps-input" placeholder="Enter steps" min="0">
+                    <span class="unit">steps</span>
+                </div>
+                <button class="btn-primary" onclick="trackSteps()">Add Steps</button>
+            </div>
+
+            <div class="track-section">
+                <h3>🔥 Calories</h3>
+                <div class="input-group">
+                    <input type="number" id="calories-input" placeholder="Enter calories" min="0">
+                    <span class="unit">kcal</span>
+                </div>
+                <button class="btn-primary" onclick="trackCalories()">Add Calories</button>
+            </div>
+
+            <div class="track-section">
+                <h3>⚖️ Weight</h3>
+                <div class="input-group">
+                    <input type="number" id="weight-input" placeholder="Enter weight" step="0.1" min="0">
+                    <span class="unit">kg</span>
+                </div>
+                <button class="btn-primary" onclick="trackWeight()">Record Weight</button>
+            </div>
+
+            <div class="track-section">
+                <h3>🏃 Exercise</h3>
+                <div class="input-group">
+                    <input type="text" id="exercise-name" placeholder="Exercise name">
+                    <input type="number" id="exercise-duration" placeholder="Duration" min="0">
+                    <span class="unit">minutes</span>
+                </div>
+                <button class="btn-primary" onclick="trackExercise()">Add Exercise</button>
+            </div>
+
+            <div class="track-section">
+                <h3>😴 Sleep</h3>
+                <div class="input-group">
+                    <input type="number" id="sleep-hours" placeholder="Hours slept" step="0.5" min="0" max="24">
+                    <span class="unit">hours</span>
+                </div>
+                <button class="btn-primary" onclick="trackSleep()">Record Sleep</button>
+            </div>
+
+            <div class="track-section">
+                <h3>😊 Mood</h3>
+                <div class="mood-buttons">
+                    <button class="mood-btn" onclick="trackMood('😊')" title="Great">😊</button>
+                    <button class="mood-btn" onclick="trackMood('🙂')" title="Good">🙂</button>
+                    <button class="mood-btn" onclick="trackMood('😐')" title="Okay">😐</button>
+                    <button class="mood-btn" onclick="trackMood('😔')" title="Not Great">😔</button>
+                    <button class="mood-btn" onclick="trackMood('😢')" title="Bad">😢</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
